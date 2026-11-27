@@ -1,0 +1,64 @@
+project:
+  name: makeup-rl-align
+  seed: 42
+
+hardware:
+  dit_device: cuda:0
+  aux_device: cuda:1
+  dtype: bfloat16
+  quantization: nf4
+  train_resolution: 512
+  eval_resolution: 512
+
+backbone:
+  flux_kontext_repo: black-forest-labs/FLUX.1-Kontext-dev
+  flux_makeup_repo: qihoo360/FLUX-Makeup
+  flux_kontext_dir: weights/FLUX.1-Kontext-dev
+  flux_makeup_dir: weights/FLUX-Makeup
+  num_inference_steps: 16
+  guidance_scale: 2.5
+  default_ref_strength: 1.0
+  prompt: "makeup."
+
+pareto_sweep:
+  ref_strengths: [0.05, 0.15, 0.35, 0.7, 1.0, 1.6, 2.5]
+
+grpo:
+  group_size: 4
+  ref_strength_grid: [0.15, 0.55, 1.05, 2.0]
+  alpha_jitter: 0.04
+  sde_noise_scale: 0.7
+  num_steps: 12
+  train_steps_per_rollout: 3
+  clip_eps: 0.2
+  kl_beta: 0.04
+  lr: 8.0e-5
+  lora_rank: 16
+  lora_alpha: 16
+  w_id: 1.5
+  w_makeup: 1.2
+
+reward_model:
+  vision_backbone: openai/clip-vit-base-patch32
+  contrastive_temperature: 0.07
+  hard_neg_weight: 2.0
+  compact_head: true
+  freeze_encoder_b2: true
+  pairwise_score_reg: 5.0e-3
+  lr_contrastive: 3.0e-4
+  lr_pairwise: 1.0e-3
+
+refl:
+  num_steps: 12
+  min_step_idx: 6
+  max_step_idx: 10
+  w_makeup_rm: 1.2
+  w_id: 2.2
+  w_geom: 0.6
+  w_bg: 1.5
+  w_anchor: 0.20
+  rm_soft_cap: 4.0
+  lr: 4.0e-5
+  grad_accum: 4
+  lora_rank: 16
+  lora_alpha: 16

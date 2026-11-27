@@ -1,0 +1,36 @@
+# Python & virtual environments
+.venv/
+.conda-env/
+.conda-pkgs/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+
+# Third-party cloned repositories (cloned via scripts/setup_env.sh)
+vendor/
+
+# Model weights, datasets, caches, and heavy experiment outputs
+weights/
+data/raw/
+data/cache/
+data/generated/
+data/splits/
+runs/
+*.pt
+*.pth
+*.safetensors
+*.ckpt
+*.bin
+*.onnx
+*.zip
+*.part
+
+# Local scratch probes & OS artifacts
+scripts/probe_sources.py
+scripts/check_model_files.py
+scripts/inspect_datasets.py
+.DS_Store
+Thumbs.db
+*.log
