@@ -166,7 +166,21 @@ QWEN_VL_MODEL=Qwen/Qwen3-VL-2B-Instruct .venv/bin/python scripts/build_rm_datase
   --rm-ckpt runs/makeup_rm_v2/makeup_rm_best.pt --out-dir runs/final_comparison
 ```
 
-### 4. 启动交互式 Web Demo、盲测金标标注器与离线展板
+### 4. 免训练直接下载预训练权重（GitHub Release `v1.0.0`）
+
+如需跳过训练直接复现留出测试评测或启动在线交互 Demo，可从 [Releases `v1.0.0`](https://github.com/yahooh725/makeup-rl-align/releases/tag/v1.0.0) 下载已训练好的后训练权重：
+
+```bash
+mkdir -p runs/stage_b_refl runs/stage_a_grpo runs/makeup_rm_v2
+curl -L -o runs/stage_b_refl/refl_best.pt \
+  https://github.com/yahooh725/makeup-rl-align/releases/download/v1.0.0/refl_best.pt
+curl -L -o runs/stage_a_grpo/grpo_final.pt \
+  https://github.com/yahooh725/makeup-rl-align/releases/download/v1.0.0/grpo_final.pt
+curl -L -o runs/makeup_rm_v2/makeup_rm_best.pt \
+  https://github.com/yahooh725/makeup-rl-align/releases/download/v1.0.0/makeup_rm_v2_best.pt
+```
+
+### 5. 启动交互式 Web Demo、盲测金标标注器与离线展板
 
 ```bash
 # 在线交互式 Web Demo（实时切换 Baseline / GRPO / ReFL、调节 α 滑块与查看四维指标）
